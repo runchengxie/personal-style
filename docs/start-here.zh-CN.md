@@ -37,3 +37,7 @@
 完整规则见[记录方法](method.zh-CN.md)，个人资料存放方式见[隐私说明](privacy.zh-CN.md)。
 
 如果想找回建库聊天里的书名、数字和推荐顺序，直接查看[聊天推荐资料总表](../references/chat-recommendations.zh-CN.md)。原有说法与本次核实结果分别保留，方便继续查证。
+
+## 找一个具体问题练习
+
+先到[图鉴](atlas.zh-CN.md)选两套想比较的穿搭，按[视觉重心](../fashion/visual-balance.zh-CN.md)观察第一眼的差别。试衣时看[单品结构](../fashion/garments.zh-CN.md)和[鞋履](../fashion/shoes.zh-CN.md)，出门前查[仪容](../hair/grooming.zh-CN.md)与[场合](../fashion/occasions.zh-CN.md)。想追查参考图的出处时，可以从[风格演变](../fashion/style-lineage.zh-CN.md)和[购买比较](../references/buying.zh-CN.md)继续。

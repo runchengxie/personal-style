@@ -4,6 +4,10 @@ export type Section = (typeof sections)[number];
 
 export const catalog: Record<Section, Record<string, string>> = {
   fashion: {
+    'fashion/visual-balance': 'Reading a silhouette',
+    'fashion/garments': 'A field guide to garment construction',
+    'fashion/shoes': 'Five shoe shapes and how to wear them',
+    'fashion/occasions': 'Dressing for six occasions',
     'fashion/outfit-basics': 'Two outfits from one pair of trousers',
     'fashion/fit-and-proportions': 'Fit and proportions',
     'fashion/colors-and-fabrics': 'Comparing colors and fabrics',
@@ -11,6 +15,7 @@ export const catalog: Record<Section, Record<string, string>> = {
     'fashion/accessories': 'Glasses, hats, watches and bags',
   },
   hair: {
+    'hair/grooming': 'A practical grooming routine',
     'hair/fundamentals': 'Reading the shape of a haircut',
     'hair/hairstyles': 'How to compare hairstyles',
     'hair/barber-brief': 'What to ask your barber',
@@ -22,10 +27,13 @@ export const catalog: Record<Section, Record<string, string>> = {
     'hair/tutorial-claims': 'Checking two haircut tutorials',
   },
   style: {
+    'docs/atlas': 'Visual guide',
+    'fashion/style-lineage': 'From campus to street',
     'fashion/style-cases': 'Four ways to build a silhouette',
     'fashion/styles-and-culture': 'Style, culture and personal preference',
   },
   practice: {
+    'docs/journal': 'The private journal',
     'docs/start-here': 'Where to start',
     'experiments/README': 'Practice templates',
     'templates/outfit': 'Compare two outfits',
@@ -37,6 +45,7 @@ export const catalog: Record<Section, Record<string, string>> = {
     'docs/privacy': 'Public notes and private records',
   },
   library: {
+    'references/buying': 'Comparing products and sellers',
     'references/books': 'Reading list',
     'references/resources': 'Courses, research and guidelines',
     'references/products': 'Product claims and labels',
@@ -48,5 +57,12 @@ export const catalog: Record<Section, Record<string, string>> = {
   },
 };
 
-export const bilingual = ['experiments/README', 'docs/privacy', 'CONTRIBUTING', 'docs/site'];
+export const bilingual = [
+  'docs/atlas',
+  'docs/journal',
+  'experiments/README',
+  'docs/privacy',
+  'CONTRIBUTING',
+  'docs/site',
+];
 export const slug = (id: string) => id.toLowerCase().replace('/readme', '/index-guide');

@@ -1,0 +1,22 @@
+---
+import { labels, localize, type Key } from './data';
+import type { Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  id: string;
+}
+const { locale, id } = Astro.props;
+const l = (k: Key) => localize(labels[k], locale);
+---
+
+<div class="reader" data-reader={id}>
+  <button data-save={'note:' + id} aria-pressed="false">
+    <span>☆ {l('save')}</span>
+    <span>★ {l('saved')}</span>
+  </button>
+  <button data-save={'read:' + id} aria-pressed="false">
+    <span>{l('mark')}</span>
+    <span>✓ {l('done')}</span>
+  </button>
+  <button hidden id="resume" data-label={l('resume')}></button>
+</div>

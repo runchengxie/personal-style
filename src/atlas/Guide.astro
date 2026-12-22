@@ -1,0 +1,95 @@
+---
+import Plate from './Plate.astro';
+import { cards, groups, kinds, labels, localize, type Key } from './data';
+import type { Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  home: string;
+}
+const { locale, home } = Astro.props;
+const l = (k: Key) => localize(labels[k], locale);
+---
+
+<section class="atlas" id="atlas" data-pagefind-body="">
+  <p class="mb-4">{l('caution')}</p>
+  <div class="tabs">
+    {kinds.map((g) => (
+      <button data-kind={g} aria-pressed={g === 'looks'}>
+        {l(g)}
+      </button>
+    ))}
+  </div>
+  <form class="filters">
+    {kinds.map((g) =>
+      groups[g].map((field) => (
+        <label data-group={g} hidden={g !== 'looks'}>
+          {l(field)}
+          <select name={field}>
+            <option value="">{l('all')}</option>
+            {[...new Set(cards.filter((c) => c.group === g).flatMap((c) => c.tags[field] ?? []))].map(
+              (v) => (
+                <option value={v}>{l(v)}</option>
+              ),
+            )}
+          </select>
+        </label>
+      )),
+    )}
+    <label>
+      <input type="checkbox" id="only" /> {l('only')}
+    </label>
+    <button type="reset">{l('reset')}</button>
+  </form>
+  <div class="compare">
+    <span role="status">{l('hint')}</span>
+    <button id="clear" hidden>
+      {l('clear')}
+    </button>
+  </div>
+  <p id="no-match" hidden>
+    {l('empty')}
+  </p>
+  <div class="plates">
+    {cards.map((c, index) => (
+      <section
+        id={'plate-' + c.id}
+        class="plate"
+        data-group={c.group}
+        hidden={c.group !== 'looks'}
+        data-tags={Object.values(c.tags).flat().join(' ')}
+      >
+        <div class="caption">
+          <small>{String(index + 1).padStart(2, '0')}</small>
+          <button data-save={'plate:' + c.id} aria-pressed="false">
+            <span>{l('save')}</span>
+            <span>✓ {l('saved')}</span>
+          </button>
+        </div>
+        <Plate card={c} label={localize(c.title, locale)} />
+        {c.group === 'cuts' && <small>{l('profile')}</small>}
+        <h3>{localize(c.title, locale)}</h3>
+        <button class="pair" aria-pressed="false">
+          <span>＋ {l('compare')}</span>
+          <span>✓ {l('selected')}</span>
+        </button>
+        <dl>
+          {groups[c.group].map((k) => (
+            <div>
+              <dt>{l(k)}</dt>
+              <dd>{c.tags[k]?.map(l).join(' / ')}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>{l(c.group === 'looks' ? 'items' : c.group === 'cuts' ? 'cut' : 'claim')}</dt>
+            <dd>{localize(c.detail, locale)}</dd>
+          </div>
+          <div>
+            <dt>{l('try')}</dt>
+            <dd>{localize(c.test, locale)}</dd>
+          </div>
+        </dl>
+        <a href={home + c.note + (c.note.includes('#') ? '' : '/')}>{l('read')} →</a>
+      </section>
+    ))}
+  </div>
+</section>
