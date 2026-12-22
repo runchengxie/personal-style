@@ -8,6 +8,8 @@ The first edition contains Chinese topic notes, verified resource descriptions a
 
 [Read online](https://runchengxie.github.io/personal-style/) · [Build the website](docs/site.md)
 
+Try the [visual guide](docs/atlas.md) or open the [private journal instructions](docs/journal.md). The online guide compares outfits, haircuts and styling products. Once the footer confirms an offline copy, reading and search work without a connection.
+
 ## Start here
 
 Read the [learning route](docs/start-here.zh-CN.md), choose one question, then use a [practice template](experiments/README.md). The [recording method](docs/method.zh-CN.md) explains evidence labels and source IDs.

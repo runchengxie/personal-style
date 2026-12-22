@@ -1,0 +1,228 @@
+---
+import type { cards } from './data';
+interface Props {
+  card: (typeof cards)[number];
+  label: string;
+}
+const {
+  card: { group, id, palette },
+  label,
+} = Astro.props;
+const [top, legs, shoes] = palette ?? [];
+const jacket = id === 'ivy' || id === 'tailored';
+const linen = id === 'linen';
+const wide = id === 'minimal' || id === 'city';
+const skin = '#dca57e',
+  ink = '#302e29';
+const hair = (
+  {
+    part: [
+      'M22 62Q9 9 65 16Q108 7 98 62L89 49Q70 44 69 29Q66 47 32 51L27 66Z',
+      'M18 63Q5 15 55 14Q87 8 105 48L93 45L96 56L73 41L56 53L49 70Q35 48 36 73L28 87Z',
+      'M24 56Q10 16 57 14Q107 8 96 60L86 69L79 91Q59 99 37 90L31 69Z',
+    ],
+    crop: [
+      'M23 63L19 33L25 35L26 23L31 25L43 15L46 19L69 13L69 17L84 16L98 32L95 60L88 42L79 49L77 43L65 50L63 45L50 51L48 45L35 49L30 43Z',
+      'M19 65L15 37L21 36L22 27L32 22L32 17L60 12L86 21L99 40L90 39L91 47L65 40L53 60L43 52L29 74Z',
+      'M23 54Q18 14 60 14Q101 15 96 56L91 54L80 75Q60 86 38 74L29 54Z',
+    ],
+    quiff: [
+      'M24 64L21 30L33 25L28 13L41 19L46 7L58 14L83 6L81 15L95 12L88 27L99 31L94 61L86 40Q68 30 37 37Z',
+      'M17 63Q11 21 44 18L65 14L68 7L80 14L99 4L95 15L109 11L93 31L88 38L67 31L52 60Q37 43 31 73L24 81Z',
+      'M23 56L20 32L31 17L52 10L70 14L84 10L99 37L94 57L87 54L77 82L42 83L31 54Z',
+    ],
+    wave: [
+      'M18 93Q24 82 15 68Q7 60 15 44Q5 27 27 22Q29 4 54 11Q71 0 80 15Q103 8 102 34Q115 42 102 60Q96 72 104 89L84 97L87 56Q75 56 67 31Q64 55 46 51Q49 45 43 43Q37 59 29 58L36 96Z',
+      'M17 106Q24 83 11 72Q3 61 14 44Q9 29 29 23Q34 1 58 12Q83 1 93 24Q116 36 105 59Q99 44 89 48Q75 53 69 39Q65 55 56 57Q60 76 46 83L41 103L35 97Z',
+      'M22 101Q30 85 13 71Q6 58 16 46Q7 27 28 22Q34 6 53 11Q75 0 87 18Q107 17 103 41Q117 53 103 71Q90 94 100 101L80 98Q76 108 64 103L47 108L42 100Z',
+    ],
+  } as Record<string, string[]>
+)[id];
+---
+
+<svg
+  role="img"
+  aria-label={label}
+  viewBox={group === 'cuts' ? '0 0 376 156' : '0 0 240 344'}
+  fill="none"
+  stroke={ink}
+  stroke-width="1.45"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  {group === 'cuts' ? (
+    hair.map((style, i) => (
+      <g transform={'translate(' + (i * 125 + 3) + ' 4)'}>
+        <path d="M39 113L43 77H74L80 113L109 128L113 144H5L9 128Z" fill={skin} />
+        <path d="M41 90L77 85L77 99L43 111Z" fill="#ab6950" stroke="none" />
+        <path d="M4 144L10 127L37 113Q57 132 81 113L107 126L114 144" fill="#697663" />
+        <path d="M34 116Q58 139 85 116M16 127L19 143M100 127L98 144" />
+        {i === 1 ? (
+          <g>
+            <path
+              fill={skin}
+              d="M35 92Q7 66 24 34Q44 5 83 26L92 54L89 62L99 75L91 78L92 84L88 87L90 98Q89 110 64 103L51 95"
+            />
+            <path d="M75 56L88 55M77 62L85 60L83 64M79 86L89 85M85 74L89 73M47 71Q40 53 35 65T45 82" />
+            <path d="M28 80L37 88M26 75L30 81M51 76L61 66" stroke="#a25c44" />
+          </g>
+        ) : (
+          <g>
+            <path
+              fill={skin}
+              d={
+                i === 2
+                  ? 'M41 91L30 77Q16 77 18 57L27 58L31 26H88L94 58Q106 51 102 66L94 78L76 91V102H41Z'
+                  : 'M29 60Q12 48 20 71L29 80L31 89Q43 100 55 106H65L88 90L92 78Q110 58 94 58L91 36Q66 7 30 32Z'
+              }
+            />
+            {i === 2 && <path d="M40 91h37v18H40Z" fill={skin} stroke="none" />}
+            {i === 0 && (
+              <g>
+                <path d="M35 56L43 54L53 57M67 57L76 54L85 55" stroke-width="2.8" />
+                <path d="M37 63Q43 60 51 63M69 63Q75 60 82 63M59 65L56 77L62 78M52 86Q60 84 69 86M57 90H63M28 66L24 63M92 67L96 63" />
+                <path d="M45 63v2M75 63v2" stroke-width="3" />
+                <path d="M31 68L36 85L53 101L35 89Z" fill="#b77359" stroke="none" />
+              </g>
+            )}
+          </g>
+        )}
+        <path d={style} fill="#353531" />
+        <path
+          d={
+            i === 0
+              ? 'M31 35Q44 18 61 21M31 42Q49 39 57 26M76 24Q81 34 90 37M40 42L48 39'
+              : i === 1
+                ? 'M24 43Q36 21 52 23M24 54L34 41M50 34Q72 20 86 30M51 39L65 33'
+                : 'M32 39Q43 22 62 23M37 49L53 37M85 41L73 28M60 47L55 66M73 52L69 68'
+          }
+          stroke="#706657"
+        />
+        {id === 'wave' && <path d="M23 47Q15 58 23 69T28 91M31 53Q25 70 34 76" stroke="#706657" />}
+      </g>
+    ))
+  ) : group === 'looks' ? (
+    <g>
+      <ellipse cx="120" cy="327" rx="76" ry="6" fill="#5c5038" opacity=".13" stroke="none" />
+      <path d="M103 49L101 68L85 74L115 98L147 72L131 66L130 42Z" fill={skin} />
+      <path d="M104 44L131 47L130 58L106 66Z" stroke="none" fill="#a7654d" />
+      <path
+        fill={skin}
+        d="M98 29Q101 6 125 15L137 29L136 37L140 44L136 46Q134 61 124 60L108 53L103 46Q91 42 98 29Z"
+      />
+      <path
+        d="M98 39Q88 22 101 13Q102 6 124 10L138 8L135 13Q144 18 137 29L128 21Q124 30 109 29L107 40L102 33Z"
+        fill="#373633"
+      />
+      <path d="M103 20L121 15M99 27L118 20" stroke="#786d5c" />
+      <path d="M127 33H135M131 37h2M130 49h5M119 36l-4-1M99 37l3 3" />
+      <path
+        fill={shoes}
+        d="M68 299L93 301L91 312L109 321Q116 329 106 330H61L60 320ZM139 293L165 290L167 305L188 314Q196 319 190 324H142Z"
+      />
+      <path d="M60 325H109M142 319H190M89 317L97 314M164 311L172 308" stroke="#baaa8d" />
+      <path
+        fill={legs}
+        d={
+          wide
+            ? 'M79 152H153L171 301L135 305L115 205L100 314L59 310Z'
+            : 'M82 152H154L158 222L169 300L138 303L117 204L95 311L63 308L79 222Z'
+        }
+      />
+      <path
+        d="M88 182L97 187L74 288M117 204L127 182M139 182L151 226L152 266M72 295L91 298M142 290L162 295M102 225L96 238"
+        stroke-opacity=".42"
+      />
+      <path
+        d="M115 203L100 302L86 305L104 201L83 177L150 171L121 186L145 300L136 302Z"
+        fill="#161a16"
+        opacity=".12"
+        stroke="none"
+      />
+      <path
+        fill={skin}
+        d="M65 114L82 118L64 178L70 195L62 206L53 198L52 183ZM159 114L177 113L182 170L165 200L153 189L162 165Z"
+      />
+      <path
+        fill={top}
+        d={
+          linen
+            ? 'M99 68L69 76L48 122L78 132L79 175L159 172L155 131L185 124L169 75L134 65Z'
+            : 'M99 68L68 78L55 124L48 182L71 186L82 136L75 179L160 176L154 129L164 156L152 178L169 190L189 157L169 79L134 65Z'
+        }
+      />
+      <path
+        fill="#161c22"
+        opacity=".2"
+        stroke="none"
+        d="M81 95L57 173L75 159L69 183L51 177L62 127ZM150 94L155 151L135 171L158 172L154 131L175 161L162 150Z"
+      />
+      {id === 'minimal' ? (
+        <path d="M99 68Q113 93 135 66M96 70Q112 102 139 68M79 169L158 166M87 117L80 145" />
+      ) : (
+        <g>
+          <path
+            d={
+              jacket
+                ? 'M98 67L120 139L135 66L118 77Z'
+                : linen
+                  ? 'M101 64L118 96L135 65L116 75Z'
+                  : 'M99 67L90 177L135 175L133 66Q115 83 99 67Z'
+            }
+            fill="#fbf4e5"
+          />
+          <path
+            fill={top}
+            d={
+              jacket
+                ? 'M101 61L84 83L97 86L87 91L121 141ZM134 62L150 83L142 87L150 91L120 141Z'
+                : linen
+                  ? 'M101 63L92 81L111 84L120 97ZM135 62L145 80L128 83L119 97Z'
+                  : 'M101 61L85 79L96 102ZM132 61L147 79L134 98Z'
+            }
+          />
+          <path
+            d={
+              jacket || linen
+                ? 'M120 139V176M89 136H105M136 138H153M134 103L148 101'
+                : 'M77 110H94L91 131L78 129ZM138 110H158L156 131L139 129Z'
+            }
+          />
+          <path
+            d={jacket || linen ? 'M124 144v27' : 'M96 111L93 163'}
+            stroke-width="3"
+            stroke-dasharray="1 17"
+          />
+        </g>
+      )}
+      <path d="M75 89L82 116M164 89L155 118M58 145L67 141M51 190L61 192M55 190L59 199M84 157L92 150M151 154L139 160" />
+    </g>
+  ) : (
+    <g>
+      <ellipse cx="120" cy="264" rx="82" ry="8" fill="#635340" stroke="none" opacity=".12" />
+      {id === 'spray' || id === 'powder' ? (
+        <g>
+          <path
+            d="M84 256V129Q84 115 101 109V84H139V109Q156 115 156 129V256Q120 266 84 256Z"
+            fill={id === 'spray' ? '#646b62' : '#f5f1df'}
+          />
+          <path fill="#49493e" d="M96 89V58H144V89Z" />
+          <path d="M88 151H152V217H88Z" fill="#c9aa7c" />
+          <path d="M99 174H141M101 187H139M109 194H131" />
+          {id === 'spray' && <path d="M102 58V42H150V51H130V58Z" fill="#414839" />}
+        </g>
+      ) : (
+        <g>
+          <path
+            d="M46 150H194V243C190 277 47 276 46 243Z"
+            fill={id === 'wax' ? '#a75546' : id === 'clay' ? '#566766' : '#b98e55'}
+          />
+          <path d="M44 145H196V169C193 199 47 198 44 169Z" fill="#55574b" />
+          <ellipse cx="120" cy="145" rx="76" ry="23" fill="#666b5c" />
+          <ellipse cx="120" cy="145" rx="60" ry="16" stroke="#c1b99e" />
+          <path d="M90 213H150M96 223H144M105 234H135" stroke="#f6e9cf" stroke-width="3" />
+        </g>
+      )}
+    </g>
+  )}
+</svg>

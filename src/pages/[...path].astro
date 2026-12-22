@@ -4,6 +4,10 @@ import { sections, slug, type Section } from '../catalog';
 import { locales, messages, type Locale } from '../i18n';
 import { base, root, renderNote } from '../markdown';
 import '../styles/site.css';
+import '../atlas/guide.css';
+import Guide from '../atlas/Guide.astro';
+import Reader from '../atlas/Reader.astro';
+import { labels, localize, type Key } from '../atlas/data';
 
 type Note = CollectionEntry<'notes'>;
 interface Props {
@@ -29,6 +33,7 @@ export async function getStaticPaths() {
 }
 const { locale, section, note } = Astro.props;
 const t = messages[locale];
+const l = (k: Key) => localize(labels[k], locale);
 const home = root(locale);
 const path = note ? slug(note.id) + '/' : section ? section + '/' : '';
 const other = root(locale === 'en' ? 'zh' : 'en') + path;
@@ -62,6 +67,8 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title && title+' · '}Personal Style</title>
     <meta name="description" content={section ? t.descriptions[section] : t.intro} />
+    <link rel="manifest" href={base + 'app.webmanifest'} />
+    <link rel="apple-touch-icon" href={base + 'icon-192.png'} />
     <link rel="icon" href={base + 'mark.svg'} />
     <link
       rel="alternate"
@@ -79,8 +86,14 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
           Personal <i>Style</i>
         </a>
         <nav id="nav">
+          <a href={home + 'docs/atlas/'} aria-current={note?.id === 'docs/atlas' ? 'page' : undefined}>
+            {l('atlas')}
+          </a>
           {sections.map((s) => (
-            <a aria-current={section === s ? 'page' : undefined} href={home + s + '/'}>
+            <a
+              aria-current={note?.id !== 'docs/atlas' && section === s ? 'page' : undefined}
+              href={home + s + '/'}
+            >
               {t.topics[s]}
             </a>
           ))}
@@ -140,6 +153,22 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
               <figcaption>{t.figure}</figcaption>
             </figure>
           </div>
+          <a class="atlas-link flex justify-between" href={home + 'docs/atlas/'}>
+            {l('atlas')}{' '}
+            <span>
+              {l('looks')} · {l('cuts')} · {l('products')} ↗
+            </span>
+          </a>
+          <details class="shelf" id="shelf">
+            <summary>{l('shelf')}</summary>
+            <p>{l('local')}</p>
+            <p id="nothing">{l('none')}</p>
+            {all.map((n) => (
+              <a hidden data-entry={n.id} data-done={l('done')} href={home + slug(n.id) + '/'}>
+                {titleOf(n)} <small></small>
+              </a>
+            ))}
+          </details>
           <h2 class="divider">{t.explore}</h2>
           <div class="grid topics">
             {sections.map((s, i) => (
@@ -162,6 +191,7 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
             {note ? t.topics[section] : t.home}
           </a>
           <h1>{title}</h1>
+          {note && <Reader id={note.id} locale={locale} />}
           {!note && <p class="intro">{t.descriptions[section]}</p>}
           {note && locale === 'en' && !translated && (
             <p lang="zh-CN" class="subtitle">
@@ -182,6 +212,10 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
           ))}
         </div>
       )}
+      <p id="temporary" role="status" hidden>
+        {l('temporary')}
+      </p>
+      {note?.id === 'docs/atlas' && <Guide locale={locale} home={home} />}
       {note && article && next && (
         <div class="reading">
           <aside>
@@ -224,6 +258,13 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
       <a class="brand mr-auto" href={home}>
         Personal <i>Style</i>
       </a>
+      <span id="offline" hidden>
+        {l('offline')}
+      </span>
+      <span id="no-offline" hidden>
+        {l('unavailable')}
+      </span>
+      <a href={home + '#shelf'}>{l('shelf')}</a>
       <a href={home + 'docs/privacy/'}>{t.privacy}</a>
       <a href={repo}>{t.code} ↗</a>
       <a href="#top">{t.top} ↑</a>
@@ -240,6 +281,7 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
       </p>
       <div id="results"></div>
     </dialog>
+    <script src="../atlas/reader.ts"></script>
     <script src="../site.ts"></script>
   </body>
 </html>

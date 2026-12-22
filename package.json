@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && pagefind --site dist --force-language zh",
-    "test": "npm run check && npm run build && node scripts/verify.mjs",
-    "preview": "astro preview"
+    "build": "astro build && pagefind --site dist --force-language zh && node scripts/offline.mjs",
+    "test": "astro check && node --test journal/model.test.mjs && npm run build && node scripts/verify.mjs",
+    "preview": "astro preview",
+    "journal": "node journal/build.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -20,6 +21,7 @@
     "marked": "^18.4.2",
     "pagefind": "^1.6.0",
     "parse5": "^8.1.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },

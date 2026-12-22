@@ -8,6 +8,8 @@
 
 [在线阅读](https://runchengxie.github.io/personal-style/zh/) · [构建网站](docs/site.zh-CN.md)
 
+查看[穿搭与发型图鉴](docs/atlas.zh-CN.md)或[本地私人档案说明](docs/journal.zh-CN.md)。在线图鉴可以对比穿搭、发型和造型产品。页脚显示离线副本已就绪后，可以断网阅读和搜索。
+
 ## 从这里开始
 
 先看[学习路线](docs/start-here.zh-CN.md)，选一个眼下要解决的问题，再使用[实践模板](experiments/README.zh-CN.md)。[记录方法](docs/method.zh-CN.md)解释怎样标注来源和证据状态。

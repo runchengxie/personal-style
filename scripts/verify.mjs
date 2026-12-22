@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import config from '../astro.config.mjs';
+import { cards, groups } from '../src/atlas/data.ts';
 
 const base = config.base + '/';
 const files = readdirSync('dist', { recursive: true });
@@ -22,7 +23,10 @@ function visit(node, page, ids) {
   for (const child of node.childNodes ?? []) visit(child, page, ids);
 }
 for (const file of files) {
-  assert(!/(^|\/)(private|local|superpowers|AGENTS.md)(\/|$)/i.test(file), file);
+  assert(
+    !/(^|\/)(private|local|superpowers|AGENTS.md|journal.html|style-journal-v1.json)(\/|$)/i.test(file),
+    file,
+  );
   if (!file.endsWith('index.html')) continue;
   const page = base + file.slice(0, -'index.html'.length);
   const html = readFileSync('dist/' + file, 'utf8');
@@ -44,5 +48,16 @@ for (const path of pages.keys()) {
   assert(pages.has(base + other), path);
 }
 assert(pages.has(base) && pages.has(base + 'zh/hair/styling-tools/'));
-assert(files.includes('pagefind/pagefind.js'));
+for (const asset of ['sw.js', 'pagefind/pagefind.js', 'app.webmanifest', 'icon-192.png', 'icon-512.png'])
+  assert(files.includes(asset), asset);
+const worker = readFileSync('dist/sw.js', 'utf8');
+for (const page of pages.keys()) assert(worker.includes(JSON.stringify(page)), page);
+for (const card of cards) {
+  for (const field of groups[card.group]) assert(card.tags[field]?.length, card.id + ': ' + field);
+}
+for (const lang of ['', 'zh/']) {
+  const html = readFileSync('dist/' + lang + 'docs/atlas/index.html', 'utf8');
+  assert.equal(html.match(/class="plate"/g)?.length, cards.length);
+  assert(!html.includes('style-journal-v1.json') && !html.includes('showDirectoryPicker'));
+}
 console.log(pages.size, 'pages and', links.length, 'local links checked');
