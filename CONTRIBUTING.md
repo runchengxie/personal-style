@@ -8,4 +8,4 @@ Give new sources a stable ID and record the title, author or institution, URL, a
 
 Write English in reader-facing files without a locale suffix and Chinese in `.zh-CN.md` files. If translating an existing document, link both versions near the top and keep their instructions and limitations aligned. Topic notes may start in Chinese only, as the root README explains.
 
-Before submitting, run `git diff --check`, open every changed relative link including fragment targets, and review the staged diff for private records and unsupported claims. Keep summaries original and link authorized sources. Do not submit scans, downloaded videos or images without permission. There is no application build or deployment to run.
+Before submitting, run `git diff --check`, open every changed relative link including fragment targets, and review the staged diff for private records and unsupported claims. Keep summaries original and link authorized sources. Do not submit scans, downloaded videos or images without permission. Run `npm ci` and `npm test` to verify the site. See [site instructions](docs/site.md).

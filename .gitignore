@@ -11,3 +11,6 @@ __pycache__/
 *.heic
 *.pdf
 *.mp4
+node_modules/
+.astro/
+dist/

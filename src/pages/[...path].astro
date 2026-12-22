@@ -1,0 +1,219 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { sections, slug, type Section } from '../catalog';
+import { locales, messages, type Locale } from '../i18n';
+import { base, root, renderNote } from '../markdown';
+import '../styles/site.css';
+
+type Note = CollectionEntry<'notes'>;
+interface Props {
+  locale: Locale;
+  section?: Section;
+  note?: Note;
+}
+export async function getStaticPaths() {
+  const all = await getCollection('notes');
+  return locales.flatMap((locale) => {
+    function route(path: string, props: Omit<Props, 'locale'>) {
+      return {
+        params: { path: [locale === 'en' ? '' : locale, path].filter(Boolean).join('/') || undefined },
+        props: { locale, ...props },
+      };
+    }
+    return [
+      route('', {}),
+      ...sections.map((section) => route(section, { section })),
+      ...all.map((note) => route(slug(note.id), { note, section: note.data.section })),
+    ];
+  });
+}
+const { locale, section, note } = Astro.props;
+const t = messages[locale];
+const home = root(locale);
+const path = note ? slug(note.id) + '/' : section ? section + '/' : '';
+const other = root(locale === 'en' ? 'zh' : 'en') + path;
+const all = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+const picks = ['fashion/outfit-basics', 'hair/daily-styling', 'fashion/style-cases'];
+const list = section
+  ? all.filter((n) => n.data.section === section)
+  : picks.map((id) => all.find((n) => n.id === id)!);
+const titleOf = (n: Note) => (locale === 'en' ? n.data.english : n.data.chinese);
+const title = note ? titleOf(note) : section ? t.topics[section] : '';
+const translated = locale === 'en' && note?.data.en;
+const article = note && renderNote(note.id, translated || note.data.zh, locale);
+const next = note && list[(list.findIndex((n) => n.id === note.id) + 1) % list.length];
+const repo = 'https://github.com/runchengxie/personal-style';
+const src = note && note.id + (translated ? '.md' : '.zh-CN.md');
+const serial = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<!doctype html>
+<html lang={t.lang} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title && title+' · '}Personal Style</title>
+    <meta name="description" content={section ? t.descriptions[section] : t.intro} />
+    <link rel="icon" href={base + 'mark.svg'} />
+    <link
+      rel="alternate"
+      hreflang={messages[locale === 'en' ? 'zh' : 'en'].lang}
+      href={new URL(other, Astro.site)}
+    />
+  </head>
+  <body data-base={base} data-home={home}>
+    <a class="sr-only focus:not-sr-only" href="#main">
+      {t.skip}
+    </a>
+    <header>
+      <div class="wrap flex items-center justify-between">
+        <a class="brand" href={home}>
+          Personal <i>Style</i>
+        </a>
+        <nav id="nav">
+          {sections.map((s) => (
+            <a aria-current={section === s ? 'page' : undefined} href={home + s + '/'}>
+              {t.topics[s]}
+            </a>
+          ))}
+        </nav>
+        <div class="tools flex items-center">
+          <button id="search" aria-label={t.search} title={t.search}>
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+          </button>
+          <a href={other} id="switch">
+            {t.switch}
+          </a>
+          <button id="menu" aria-label={t.menu} aria-controls="nav" aria-expanded="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 7h20M2 16h20" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      {!section && (
+        <>
+          <div class="hero">
+            <div>
+              <p class="eyebrow">{t.kicker}</p>
+              <h1>
+                {t.title} <i>{t.italic}</i>
+              </h1>
+              <p class="intro">{t.intro}</p>
+              <a class="cta" href={home + 'docs/start-here/'}>
+                {t.start} <span>↗</span>
+              </a>
+            </div>
+            <figure>
+              <img width="630" height="460" src={base + 'field.svg'} alt="" />
+              <figcaption>{t.figure}</figcaption>
+            </figure>
+          </div>
+          <h2 class="divider">{t.explore}</h2>
+          <div class="grid topics">
+            {sections.map((s, i) => (
+              <a href={home + s + '/'}>
+                <div class="flex justify-between">
+                  <small>{serial(i)}</small>
+                  <span>↗</span>
+                </div>
+                <img src={base + s + '.svg'} width="150" height="110" alt="" />
+                <h3>{t.topics[s]}</h3>
+              </a>
+            ))}
+          </div>
+          <h2 class="divider">{t.picks}</h2>
+        </>
+      )}
+      {section && (
+        <div class="heading">
+          <a class="eyebrow" href={note ? home + section + '/' : home}>
+            {note ? t.topics[section] : t.home}
+          </a>
+          <h1>{title}</h1>
+          {!note && <p class="intro">{t.descriptions[section]}</p>}
+          {note && locale === 'en' && !translated && (
+            <p lang="zh-CN" class="subtitle">
+              {note.data.chinese}
+            </p>
+          )}
+        </div>
+      )}
+      {!note && (
+        <div class="list">
+          {list.map((n, i) => (
+            <a href={home + slug(n.id) + '/'}>
+              <small>{serial(i)}</small>
+              <strong>{titleOf(n)}</strong>
+              {locale === 'en' && !n.data.en && <small>{t.flag}</small>}
+              <span>→</span>
+            </a>
+          ))}
+        </div>
+      )}
+      {note && article && next && (
+        <div class="reading">
+          <aside>
+            {article.toc.length > 0 && (
+              <details open>
+                <summary>{t.contents}</summary>
+                {article.toc.map((item) => (
+                  <a href={'#' + item.anchor}>{item.label}</a>
+                ))}
+              </details>
+            )}
+            <a class="src" href={repo + '/blob/main/' + src}>
+              {t.source} ↗
+            </a>
+            {note.id.startsWith('templates/') && (
+              <a class="src" download href={base + note.id.slice('templates/'.length) + '.zh-CN.md'}>
+                {t.download} ↓
+              </a>
+            )}
+          </aside>
+          <div class="min-w-0">
+            <article
+              lang={translated ? 'en' : 'zh-CN'}
+              data-pagefind-body={locale === 'zh' || !!translated ? '' : undefined}
+            >
+              <div class="sr-only" data-pagefind-meta="title">
+                {note.data.english} · {note.data.chinese}
+              </div>
+              <div set:html={article.html} />
+            </article>
+            <a class="next" href={home + slug(next.id) + '/'}>
+              <small>{t.next}</small>
+              {titleOf(next)} →
+            </a>
+          </div>
+        </div>
+      )}
+    </main>
+    <footer class="wrap flex flex-wrap items-center gap-6">
+      <a class="brand mr-auto" href={home}>
+        Personal <i>Style</i>
+      </a>
+      <a href={home + 'docs/privacy/'}>{t.privacy}</a>
+      <a href={repo}>{t.code} ↗</a>
+      <a href="#top">{t.top} ↑</a>
+    </footer>
+    <dialog aria-label={t.search}>
+      <div class="flex items-center gap-4">
+        <input id="query" type="search" aria-label={t.search} placeholder={t.placeholder} autofocus />
+        <form method="dialog">
+          <button aria-label={t.close}>×</button>
+        </form>
+      </div>
+      <p id="status" role="status" data-empty={t.empty} data-error={t.error}>
+        {t.searchHint}
+      </p>
+      <div id="results"></div>
+    </dialog>
+    <script src="../site.ts"></script>
+  </body>
+</html>

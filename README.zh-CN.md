@@ -6,6 +6,8 @@
 
 首版已有中文主题笔记、核实过介绍的参考资料和空白实践模板。书籍尚未通读，也没有收录个人试穿或剪发结果。各篇主题笔记暂未提供英文译文。
 
+[在线阅读](https://runchengxie.github.io/personal-style/zh/) · [构建网站](docs/site.zh-CN.md)
+
 ## 从这里开始
 
 先看[学习路线](docs/start-here.zh-CN.md)，选一个眼下要解决的问题，再使用[实践模板](experiments/README.zh-CN.md)。[记录方法](docs/method.zh-CN.md)解释怎样标注来源和证据状态。
@@ -28,4 +30,4 @@
 - 查阅原聊天的[推荐清单与阅读顺序](references/chat-recommendations.zh-CN.md)、[教程观点](hair/tutorial-claims.zh-CN.md)和[通用待试方案](hair/trial-plans.zh-CN.md)，每项保留核实状态及限制。
 - 填模板之前，先看[公开与私人资料的边界](docs/privacy.zh-CN.md)。
 
-补充内容请看[贡献说明](CONTRIBUTING.zh-CN.md)。资料以链接和原创笔记为主，不上传书籍扫描件或未经授权的参考图片。首版直接在 GitHub 阅读，没有网站或应用部署。
+补充内容请看[贡献说明](CONTRIBUTING.zh-CN.md)。资料以链接和原创笔记为主，不上传书籍扫描件或未经授权的参考图片。
