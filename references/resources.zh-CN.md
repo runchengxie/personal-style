@@ -82,6 +82,18 @@ Tina Lasisi 等，2016，American Journal of Physical Anthropology，160(2)，34
 
 来源为 AAD 的 [How to style hair without damage](https://www.aad.org/public/diseases/hair-loss/hair-care/styling)，2026-12-22 已读网页正文。网页未注明版本。文中的隔天一次指直板夹，不能直接套用到其他工具。该建议用于[日常造型](../hair/daily-styling.zh-CN.md#热造型注意事项)中的护发注意事项。
 
+## G-002
+
+### 美国皮肤科学会（AAD）的洗护建议
+
+[Tips for healthy hair](https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips)，2026-12-22 核对网页中清洗频率、洗发水和护发素使用范围及吸干水分的段落。未确认版本日期。用于[日常洗护](../hair/hair-care.zh-CN.md)，不用于诊断头皮疾病。
+
+## G-003
+
+### 美国皮肤科学会（AAD）的减损建议
+
+[How to stop damaging your hair](https://www.aad.org/public/diseases/hair-loss/insider/stop-damage)，2026-12-22 核对网页中的洗发、染发、烫发和化学拉直段落。未确认版本日期。一般性建议没有评估某次具体烫染的风险。
+
 ## 后续研究方向
 
 发型参考图中的吹风效果能否重现、同一轮廓在不同发质上需要怎样调整，都需要更直接的技术材料或实践记录。把问题记进[研究模板](../templates/research-note.zh-CN.md)，先补材料再写结论。

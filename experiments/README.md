@@ -11,6 +11,7 @@ Copy a template to your private project data directory before completing it. Thi
 | [Daily styling](../templates/styling.zh-CN.md) | Compare time spent, hold and touch-ups after changing one step |
 | [Outfit](../templates/outfit.zh-CN.md) | Compare one change while recording comfort and context |
 | [Wardrobe](../templates/wardrobe.zh-CN.md) | Record existing garments, fit and maintenance before buying |
+| [Purchase review](../templates/purchase.zh-CN.md) | Compare the original need with actual use and upkeep |
 
 The templates are currently in Chinese. They are proposed recording tools, not completed experiments. Record how many observations support a conclusion and which conditions changed. Do not generalize a personal preference to a whole population.
 
