@@ -1,10 +1,10 @@
-# 课程与研究
+# 课程、研究与机构指南
 
 [返回中文首页](../README.zh-CN.md) · [English index](../README.md)
 
 课程介绍用来确认教学范围，研究论文用来支持其实际研究过的问题。两者都不能直接证明某种发型对一个人最好看。
 
-本页访问日期为 2026-11-18，尚未完成课程学习或论文全文核对。
+课程与论文的访问日期为 2026-11-18，尚未完成课程学习或论文全文核对。
 
 ## C-001
 
@@ -75,6 +75,12 @@ Tina Lasisi 等，2016，American Journal of Physical Anthropology，160(2)，34
 来源为[剑桥期刊正式页面](https://www.cambridge.org/core/journals/signs-and-society/article/from-global-expansion-to-localization-recontextualization-of-the-korean-wave/209C9E68BC51796E4696A340A034F4F3)。当前核对题名、作者、出版信息并读了摘要，全文未读。
 
 摘要介绍专题如何从语言、符号与跨国传播理解韩流的本地化。这是一篇专题导论，不能作为已经测量不同人群发型或穿搭效果的独立实证研究，也不能替原聊天关于具体造型的判断作证。
+
+## G-001
+
+### 美国皮肤科学会（AAD）的热造型建议
+
+来源为 AAD 的 [How to style hair without damage](https://www.aad.org/public/diseases/hair-loss/hair-care/styling)，2026-12-22 已读网页正文。网页未注明版本。文中的隔天一次指直板夹，不能直接套用到其他工具。该建议用于[日常造型](../hair/daily-styling.zh-CN.md#热造型注意事项)中的护发注意事项。
 
 ## 后续研究方向
 
