@@ -24,6 +24,12 @@
 
 先用已有衣服搭两套，通过[穿搭模板](../templates/outfit.zh-CN.md)比较。确认缺少哪一件之后再考虑购买，避免把阅读清单变成购物清单。
 
+## 想买东西，先试什么
+
+- 刘海出门后容易散，先对照[厂商说明](../references/products.zh-CN.md)选一种[造型产品](../hair/styling-products.zh-CN.md)。若困扰是洗后打结，先看[洗护方法](../hair/hair-care.zh-CN.md)。
+- 衣服不少却经常搭不起来，先用[常穿的裤子](../fashion/outfit-basics.zh-CN.md)搭两套，再从[风格案例](../fashion/style-cases.zh-CN.md)借一个细节，最后试[配饰](../fashion/accessories.zh-CN.md)。
+- 若同一个场合反复缺衣服，按[衣橱规划](../fashion/wardrobe-planning.zh-CN.md)检查洗换和修改的可能。用[购买复盘](../templates/purchase.zh-CN.md)记录决定。
+
 ## 怎样让笔记越用越有帮助
 
 每篇只处理一个问题，写清来源支持到哪里。尝试结果可以推翻原来的猜想，也可以暂时没有结论。下次需要改变什么、哪些条件必须保持相近，写进记录就够了。
