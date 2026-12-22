@@ -59,3 +59,24 @@ input.oninput = async () => {
 };
 const toc = document.querySelector('aside details');
 if (matchMedia('(max-width:720px)').matches) toc?.removeAttribute('open');
+
+const theme = document.querySelector<HTMLSelectElement>('#theme')!;
+const key = 'personal-style.theme';
+function applyTheme(value: string | null) {
+  if (value === 'dark' || value === 'light') document.documentElement.dataset.theme = value;
+  else delete document.documentElement.dataset.theme;
+  theme.value = document.documentElement.dataset.theme ?? 'system';
+}
+applyTheme(document.documentElement.dataset.theme ?? null);
+theme.onchange = () => {
+  applyTheme(theme.value);
+  try {
+    if (theme.value === 'system') localStorage.removeItem(key);
+    else localStorage.setItem(key, theme.value);
+  } catch {
+    /* The choice still applies on this page. */
+  }
+};
+window.addEventListener('storage', (event) => {
+  if (event.key === key || event.key === null) applyTheme(event.newValue);
+});

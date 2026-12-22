@@ -2,6 +2,10 @@ export const locales = ['en', 'zh'] as const;
 export type Locale = (typeof locales)[number];
 const en = {
   lang: 'en',
+  theme: 'Appearance',
+  system: 'System',
+  light: 'Light',
+  dark: 'Dark',
   switch: '中文',
   home: 'Home',
   search: 'Search',
@@ -46,6 +50,10 @@ const en = {
 };
 const zh: typeof en = {
   lang: 'zh-CN',
+  theme: '外观',
+  system: '跟随系统',
+  light: '浅色',
+  dark: '深色',
   switch: 'English',
   home: '首页',
   search: '搜索',
