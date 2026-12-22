@@ -21,6 +21,7 @@ Read the [learning route](docs/start-here.zh-CN.md), choose one question, then u
 ## Useful next actions
 
 - Prepare a [barber brief](hair/barber-brief.zh-CN.md) and compare [hairstyle variables](hair/hairstyles.zh-CN.md).
+- Try a [daily styling routine](hair/daily-styling.zh-CN.md) and compare [styling tools](hair/styling-tools.zh-CN.md) before buying a flat iron.
 - Browse [books](references/books.zh-CN.md), [courses and papers](references/resources.zh-CN.md), and [unverified leads](references/pending.zh-CN.md).
 - Find the founding chat's [recommendation list and reading order](references/chat-recommendations.zh-CN.md), [tutorial claims](hair/tutorial-claims.zh-CN.md), and [general trial plans](hair/trial-plans.zh-CN.md), with verification limits recorded.
 - Read the [public/private boundary](docs/privacy.md) before filling in templates.

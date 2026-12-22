@@ -8,6 +8,7 @@ Copy a template to your private project data directory before completing it. Thi
 | --- | --- |
 | [Research note](../templates/research-note.zh-CN.md) | Track a question, a source, a claim and a possible counterexample |
 | [Haircut](../templates/haircut.zh-CN.md) | Compare the salon result with your own routine and later growth |
+| [Daily styling](../templates/styling.zh-CN.md) | Compare time spent, hold and touch-ups after changing one step |
 | [Outfit](../templates/outfit.zh-CN.md) | Compare one change while recording comfort and context |
 | [Wardrobe](../templates/wardrobe.zh-CN.md) | Record existing garments, fit and maintenance before buying |
 
