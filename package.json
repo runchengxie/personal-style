@@ -1,0 +1,29 @@
+{
+  "name": "personal-style",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && pagefind --site dist --force-language zh",
+    "test": "npm run check && npm run build && node scripts/verify.mjs",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
+    "github-slugger": "^2.0.0",
+    "marked": "^18.4.2",
+    "pagefind": "^1.6.0",
+    "parse5": "^8.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 460" stroke="#36382b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M-2 3L2 7M3-2L7 2" stroke="#293322" stroke-opacity=".15" stroke-width=".8"/></pattern>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+ <filter id="shade" x="-25%" width="150%" height="150%"><feDropShadow dx="4" dy="7" stdDeviation="3" flood-opacity=".17" flood-color="#493d28"/></filter>
+ <linearGradient id="cloth"><stop stop-color="#798056"/><stop offset=".22" stop-color="#969b72"/><stop offset=".58" stop-color="#798459"/><stop offset="1" stop-color="#606a47"/></linearGradient>
+ <linearGradient id="leather" x2=".85" y2=".35"><stop stop-color="#442b22"/><stop offset=".36" stop-color="#9f5d39"/><stop offset=".75" stop-color="#76402b"/><stop offset="1" stop-color="#402a21"/></linearGradient>
+ <g id="button"><circle r="5.4" fill="#323227"/><circle r="3.6" fill="#65583d" stroke="#171f1c" stroke-width=".8"/><path d="M-1-1l2 2m0-2l-2 2" stroke="#c6b48a" stroke-width=".85"/></g>
+ <g id="pocket"><path fill="#4f5739" d="M1 5h82v78l-9 8H11L1 81Z"/>
+ <path fill="url(#cloth)" d="M0 0h78v78l-8 9H9L0 78Z"/><path fill="none" stroke-width="1" stroke-dasharray="3 2" d="M4 6v70l7 7h57l6-7V6"/>
+ <path fill="#626c46" d="M1 5l3 27 36 7 34-9 4-25Z"/><path fill="#929871" d="M-2 0h82l-3 23-37 9-39-9Z"/><path fill="none" stroke-width=".8" d="M2 4l2 16 36 8 34-8 2-16"/>
+ <use href="#button" x="40" y="19"/></g>
+ <g id="sleeve"><path fill="url(#cloth)" d="M143 79Q120 82 111 120L83 224l-8 18 2 12-7 11 1 12-8 62 64 13 18-77 5-12-3-14 15-92Z"/>
+ <path fill="#515c3e" stroke="none" d="M150 112l-18 89-27 38 25-20-5 28-34-10 30 22-32 6 31 2-16 71 23 4 20-85 14-126Z"/>
+ <path fill="none" stroke-width="1" d="M125 108l-33 123m-6 35-13 70m8-81 29 3m-29-12 27 5m-26 29 23-7m14 3 11-12m-30-52 16-55"/>
+ <path fill="#878e66" d="M63 329l66 11-4 31-67-11Z"/><path fill="none" d="M61 355l59 11 5-22-59-10" stroke-width="1" stroke-dasharray="3 2"/><use href="#button" x="111" y="354"/></g>
+ <g id="shoe">
+ <path fill="#32251f" d="M3 40Q-1 7 27 5Q57 0 63 28L61 76Q61 87 70 116C88 182 1 190 0 144Z"/>
+ <path fill="url(#leather)" d="M4 36Q2 5 28 0Q60-4 61 26L59 72Q57 85 68 117Q78 161 38 164Q-2 165 3 125Z"/>
+ <path fill="#b57949" d="M11 32Q10 5 32 5Q55 4 55 29L49 95H14Z"/><path fill="#493022" d="M14 32Q18 3 41 12Q20 8 20 51Z"/>
+ <path fill="url(#leather)" d="M14 65Q32 53 53 62L63 128Q62 151 34 152Q9 149 9 132Z"/>
+ <path fill="none" stroke="#d19d72" stroke-width="1.6" d="M12 90l-4 42q2 20 25 22t31-17l-6-41"/>
+ <path fill="#663821" d="M5 76q26-12 54-4l2 21q-27-8-57 4Z"/><path fill="#261f1a" d="M21 81l20-2 1 6-20 2Z"/><path d="M8 79q27-11 48-4M8 93q23-11 49-5" stroke="#c0845b" fill="none" stroke-width="1"/>
+ <path d="M16 137q9 11 26 7M18 112l28-6m-25 2 15-6" stroke="#c98c68" stroke-width="2" fill="none" opacity=".65"/></g>
+</defs>
+<g filter="url(#shade)">
+<g transform="translate(-23 7) rotate(-9 241 220)">
+ <use href="#sleeve"/><use href="#sleeve" transform="translate(520) scale(-1 1)"/>
+ <path fill="url(#cloth)" d="M144 79l71-23 94-2 67 25q-12 64 3 119l-4 84 10 112q-122 14-250 0l9-123-4-77q19-57 4-115Z"/>
+ <path fill="#555d3f" stroke="none" d="M146 186l26 44-19-57 1-42-10 50m227-17-27 79 32-46M138 376l25-71-19 19m237 57-27-82 21 19m-154 81 14-215-1 216"/>
+ <path fill="none" d="M142 386q118 12 238 0M147 82q20 60-3 116m228-116q-18 63 3 116M144 251q85 9 103 5m29 0 97-5M157 101l48-17m158 16-46-18" stroke-width="1.2"/>
+ <path fill="#e9e4d4" d="M216 63q42 9 86 0l-41 105Z"/>
+ <path fill="#454c35" d="M200 56q12-31 111-10l8 19q-61 28-119-9Z"/>
+ <path fill="#c7c4aa" d="M239 49h39v17h-39Z"/><path d="M246 55h25m-19 5h15" stroke-width="1"/>
+ <path fill="#52593c" d="M181 85l27 52 17-17 35 54 39-55 14 17 23-51Z"/>
+ <path fill="#f7f2e3" d="M209 64q51 36 102 0l-52 99Z"/><path d="M214 75q45 32 89 0" fill="none" stroke="#aaa28f" stroke-width="5"/>
+ <path fill="#848c62" d="M207 46l-24 35 26 46 16-19 34 55-24-73Z"/>
+ <path fill="#989d74" d="M309 46l24 35-21 46-17-19-36 55 26-74Z"/>
+ <path fill="none" stroke-width="1" d="M206 55l-18 27 21 38 15-18 22 35m65-81 17 25-17 39-15-18-22 33"/>
+ <path fill="#788056" d="M246 143l15 20 10-17v253h-25Z"/><path d="M250 154v243m17-241v240" stroke-width="1" stroke-dasharray="3 2"/>
+ <use href="#button" x="258" y="181"/><use href="#button" x="258" y="232"/><use href="#button" x="258" y="283"/><use href="#button" x="258" y="334"/><use href="#button" x="258" y="385"/>
+ <use href="#pocket" transform="translate(161 153) scale(.85 .82)"/><use href="#pocket" transform="translate(289 153) scale(.85 .82)"/>
+ <use href="#pocket" transform="translate(152 273) rotate(2)"/><use href="#pocket" transform="translate(289 276) rotate(-2)"/>
+ <path fill="url(#weave)" stroke="none" d="M205 46l108-2 74 39 60 240-56 32-16-74 7 113-246 4 6-121-17 71-63-13 52-216 15-32Z"/>
+</g>
+<g transform="translate(470 49) rotate(16)" fill="#37281c">
+ <path d="M0 6q23-9 58-4l12 2Q109-7 137 5v12l-7 3q-2 36-31 36-23 0-26-28-4-14-10 0Q58 57 35 56 8 55 6 21l-6-5Z"/>
+ <g fill="#414740" stroke="#b18456"><path d="M10 13Q28 3 55 12q5 33-20 37Q13 48 10 13Z"/><path d="M81 12q23-8 46 1-3 36-27 36-22-1-19-37Z"/></g>
+ <path d="M17 30l21-20m-15 28 26-26m42 22 25-23" stroke="#fff" stroke-width="4" opacity=".18"/>
+</g>
+<g transform="translate(542 220) rotate(13)">
+ <path fill="#87502e" d="M-12-76h24l3 142-15 19-15-19Z"/><path d="M-8-70v136m16-136v136" stroke="#ecc28e" stroke-width="1" stroke-dasharray="3 3"/>
+ <circle r="29" fill="#adae9d"/><circle r="25" fill="#f6edd7"/><circle r="21" stroke-width="3" stroke-dasharray="1 10" fill="none"/>
+ <path d="M-14-8L0 0l15-11" stroke-width="2.4"/><path d="M2-5l-9 21" stroke="#9d472f"/>
+</g>
+<g transform="translate(477 240) rotate(32)"><use href="#shoe"/><use href="#shoe" transform="translate(80 6) scale(-1 1) translate(-62 0) rotate(-4)"/></g>
+</g>
+<path d="M0 0H630V460H0Z" filter="url(#paper)" opacity=".04" stroke="none"/>
+</svg>

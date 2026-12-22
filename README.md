@@ -6,6 +6,8 @@ A source-aware notebook for men's clothing and hairstyles. Learn how fit, hair s
 
 The first edition contains Chinese topic notes, verified resource descriptions and blank practice templates. It does not contain completed book reviews or personal styling results. English translations of individual topic notes are not yet available.
 
+[Read online](https://runchengxie.github.io/personal-style/) · [Build the website](docs/site.md)
+
 ## Start here
 
 Read the [learning route](docs/start-here.zh-CN.md), choose one question, then use a [practice template](experiments/README.md). The [recording method](docs/method.zh-CN.md) explains evidence labels and source IDs.
@@ -28,4 +30,4 @@ Read the [learning route](docs/start-here.zh-CN.md), choose one question, then u
 - Find the founding chat's [recommendation list and reading order](references/chat-recommendations.zh-CN.md), [tutorial claims](hair/tutorial-claims.zh-CN.md), and [general trial plans](hair/trial-plans.zh-CN.md), with verification limits recorded.
 - Read the [public/private boundary](docs/privacy.md) before filling in templates.
 
-Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md). Source links and original summaries are preferred to copied images or scans. There is no website or application deployment in this edition.
+Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md). Source links and original summaries are preferred to copied images or scans.
