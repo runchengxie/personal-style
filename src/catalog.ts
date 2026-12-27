@@ -18,6 +18,7 @@ export const catalog: Record<Section, Record<string, string>> = {
     'hair/grooming': 'A practical grooming routine',
     'hair/fundamentals': 'Reading the shape of a haircut',
     'hair/hairstyles': 'How to compare hairstyles',
+    'hair/glossary': "Men's haircut glossary: 17 Chinese names",
     'hair/barber-brief': 'What to ask your barber',
     'hair/daily-styling': 'Recreating a haircut at home',
     'hair/styling-tools': 'Choosing a styling iron',
@@ -58,6 +59,7 @@ export const catalog: Record<Section, Record<string, string>> = {
 };
 
 export const bilingual = [
+  'hair/glossary',
   'docs/atlas',
   'docs/journal',
   'experiments/README',

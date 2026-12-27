@@ -24,7 +24,7 @@
 
 ## 下一步可以做什么
 
-- 准备[理发沟通单](hair/barber-brief.zh-CN.md)，对照[发型变量](hair/hairstyles.zh-CN.md)选两三个方案。
+- 查[17 个发型名称和英文检索词](hair/glossary.zh-CN.md)，准备[理发沟通单](hair/barber-brief.zh-CN.md)，对照[发型变量](hair/hairstyles.zh-CN.md)选两三个方案。
 - 试一次[日常造型](hair/daily-styling.zh-CN.md)，看看吹风后还想调整哪里，再比较[造型工具](hair/styling-tools.zh-CN.md)。
 - 比较[造型产品](hair/styling-products.zh-CN.md)，查阅[洗护与烫染](hair/hair-care.zh-CN.md)建议。
 - 从[叠穿与鞋裤搭配](fashion/outfit-basics.zh-CN.md)开始，试试[四套穿搭](fashion/style-cases.zh-CN.md)和[配饰](fashion/accessories.zh-CN.md)，再做[衣橱规划](fashion/wardrobe-planning.zh-CN.md)。

@@ -24,7 +24,7 @@ Read the [learning route](docs/start-here.zh-CN.md), choose one question, then u
 
 ## Useful next actions
 
-- Prepare a [barber brief](hair/barber-brief.zh-CN.md) and compare [hairstyle variables](hair/hairstyles.zh-CN.md).
+- Look up [17 Chinese haircut names](hair/glossary.md), prepare a [barber brief](hair/barber-brief.zh-CN.md) and compare [hairstyle variables](hair/hairstyles.zh-CN.md).
 - Try a [daily styling routine](hair/daily-styling.zh-CN.md) and compare [styling tools](hair/styling-tools.zh-CN.md) before buying a flat iron.
 - Compare [styling products](hair/styling-products.zh-CN.md) and review [hair care](hair/hair-care.zh-CN.md) before changing your routine.
 - Start with [layers and shoes](fashion/outfit-basics.zh-CN.md), try [four outfits](fashion/style-cases.zh-CN.md) and [accessories](fashion/accessories.zh-CN.md), then [plan your wardrobe](fashion/wardrobe-planning.zh-CN.md).
