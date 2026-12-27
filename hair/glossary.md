@@ -1,4 +1,4 @@
-# Men's haircut glossary: 17 Chinese names
+# Men's haircut glossary: 30 terms
 
 [English](glossary.md) · [简体中文](glossary.zh-CN.md)
 
@@ -51,6 +51,26 @@ A slick back describes the direction on top. A fade describes a transition in le
 
 An asterisk flags an especially ambiguous outline. Regional labels reproduce the leaflet's wording and say nothing about who can wear a cut. The origin and established English name of 莱斯利卷 remain unverified.
 
+## Thirteen more search terms
+
+These are additional comparisons selected for the guide. The Chinese names describe one interpretation of each cut. Different terms can describe the same head of hair.
+
+| Chinese cue | English term | What to compare |
+| --- | --- | --- |
+| 寸头 | Buzz cut | Decide the shortest length and whether to keep it uniform. |
+| 美式短寸 | Crew cut | Check for extra length at the front in profile. |
+| 常春藤短发 | Ivy League | Leave enough to part. Compare the short side sweep. |
+| 法式短碎盖 | French crop | Brush forward and specify a blunt or broken fringe. |
+| 凯撒头 | Caesar cut | Look at the horizontal line of the short fringe. |
+| 额前上扬 | Quiff | Check which way the lifted tips turn. |
+| 蓬巴杜 | Pompadour | Compare the front roll and how it flows into the crown. |
+| 直梳背头 | Slick back | Brush back. Specify shine and part separately. |
+| 底部铲短 | Undercut | Lift the top. Should the sides blend into it? |
+| 鲻鱼头 | Mullet | Point above or below the collar for the nape. |
+| 帘式中分 | Curtains | Where should the two halves fall beside the eyes? |
+| 两段式剪裁 | Two block | How much of the short sides should the top cover? |
+| 水平平顶 | Flat top | Check the level plane from both front and side. |
+
 ## At the barber's
 
 Try this in your [barber brief](barber-brief.zh-CN.md).
@@ -64,3 +84,4 @@ When you like two pictures, [compare one variable](hairstyles.zh-CN.md) at a tim
 - HN-01 · Z:SEA 海洋至尊, 男士发型指南, printed promotional leaflet. Edition, publication date and public URL unavailable. Both sides checked on 2026-12-27. The front shows 18 examples with 17 distinct labels. The reverse advertises products. Only names and visible differences were recorded. Front views do not establish how the back was cut.
 - HN-02 · [Wahl USA haircut directory](https://wahlusa.com/how-to/haircutting/mens-haircuts). Read the Side Part, Textured Fringe, Fade Cut and Slick Back summaries on 2026-12-27.
 - HN-03 · [Haircut Express glossary](https://haircutexpress.eu/en/mens-haircut-glossary/). Read the Crop, Quiff, Pompadour, Side Part and Slick Back entries on 2026-12-27. Both web sources inform English usage only. Editions unconfirmed. The combined search phrases and questions are editorial suggestions with no wear trials.
+- HN-04 · Additional terminology checked on 2026-12-27 against the HN-02 directory, HN-03 haircut entries and excerpts from the [Wahl guide, p. 36](https://wahlusa.com/media/wahl-home-haircutting.pdf#page=36) and [Mane by Luke](https://maneluke.com/two-block-and-korean-haircuts-for-men/). Editions unconfirmed. Flat top is a visual comparison here. See the [trial guide](trials.md).

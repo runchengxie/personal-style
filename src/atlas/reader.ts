@@ -73,9 +73,11 @@ function position() {
 position();
 let group = 'looks';
 const pair = new Set<HTMLElement>();
+const choices = many('[data-choice]') as HTMLSelectElement[];
 const plates = many('.plate');
 function filter() {
   if (!plates.length) return;
+  one('#chooser').hidden = group !== 'cuts';
   for (const btn of many('[data-kind]'))
     btn.setAttribute('aria-pressed', String(btn.dataset.kind === group));
   for (const field of many('.filters [data-group]')) field.hidden = field.dataset.group !== group;
@@ -92,20 +94,51 @@ function filter() {
       (!saved || card.querySelector('[data-save][aria-pressed=true]'));
     card.hidden = !pair.has(card) && (pair.size === 2 || !match);
   }
+  const chosen = [...pair];
+  if (group === 'cuts') {
+    if (!chosen.length) choices.forEach((field) => (field.value = ''));
+    for (const c of plates) {
+      c.style.order = pair.has(c) ? String(chosen.indexOf(c) - 2) : '';
+    }
+  } else {
+    for (const c of plates) c.style.order = '';
+  }
   one('.plates').classList.toggle('paired', pair.size === 2);
   one('.plates').classList.toggle('haircuts', group === 'cuts');
   one('#clear').hidden = !pair.size;
   one('#no-match').hidden = plates.some((c) => !c.hidden);
 }
 if (plates.length) {
-  const form = one<HTMLFormElement>('.filters');
+  const form = one<HTMLFormElement>('form.filters');
+  const angle = one<HTMLSelectElement>('#angle');
+  angle.onchange = () => {
+    const view = angle.selectedIndex;
+    for (const svg of document.querySelectorAll<SVGSVGElement>('.plate[data-group=cuts] svg')) {
+      svg.setAttribute('viewBox', view ? (view - 1) * 125 + ' 0 125 156' : '0 0 376 156');
+      Array.from(svg.children).forEach((g, i) =>
+        g.setAttribute('display', !view || i === view - 1 ? 'inline' : 'none'),
+      );
+      svg.nextElementSibling!.textContent = angle.selectedOptions[0].text;
+    }
+  };
+  for (const select of choices)
+    select.onchange = () => {
+      pair.clear();
+      for (const field of choices) {
+        if (field !== select && field.value === select.value) field.value = '';
+        if (field.value) pair.add(one('#plate-' + field.value));
+      }
+      filter();
+    };
   form.onchange = () => {
     pair.clear();
     filter();
   };
   form.onreset = () => {
     pair.clear();
-    queueMicrotask(filter);
+    angle.selectedIndex = 0;
+    angle.dispatchEvent(new Event('change'));
+    setTimeout(filter, 0);
   };
   one('#clear').onclick = () => {
     pair.clear();
@@ -120,6 +153,8 @@ if (plates.length) {
   for (const card of plates)
     card.querySelector<HTMLButtonElement>('.pair')!.onclick = () => {
       if (!pair.delete(card)) pair.add(card);
+      if (group === 'cuts')
+        choices.forEach((field, i) => (field.value = [...pair][i]?.id.slice(6) ?? ''));
       filter();
       if (pair.size === 2) one('.compare').scrollIntoView({ block: 'start' });
     };

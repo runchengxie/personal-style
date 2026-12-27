@@ -8,7 +8,7 @@ The first edition contains Chinese topic notes, verified resource descriptions a
 
 [Read online](https://runchengxie.github.io/personal-style/) · [Build the website](docs/site.md)
 
-Try the [visual guide](docs/atlas.md) or open the [private journal instructions](docs/journal.md). The online guide compares outfits, haircuts and styling products. Once the footer confirms an offline copy, reading and search work without a connection.
+Try the [outfit lab](fashion/lab.md), browse the [visual guide](docs/atlas.md) or open the [private journal instructions](docs/journal.md). The online guide compares outfits, haircuts and styling products. Once the footer confirms an offline copy, reading and search work without a connection.
 
 ## Start here
 
@@ -24,7 +24,7 @@ Read the [learning route](docs/start-here.zh-CN.md), choose one question, then u
 
 ## Useful next actions
 
-- Look up [17 Chinese haircut names](hair/glossary.md), prepare a [barber brief](hair/barber-brief.zh-CN.md) and compare [hairstyle variables](hair/hairstyles.zh-CN.md).
+- Look up [30 haircut terms](hair/glossary.md), prepare a [barber brief](hair/barber-brief.zh-CN.md) and compare [hairstyle variables](hair/hairstyles.zh-CN.md).
 - Try a [daily styling routine](hair/daily-styling.zh-CN.md) and compare [styling tools](hair/styling-tools.zh-CN.md) before buying a flat iron.
 - Compare [styling products](hair/styling-products.zh-CN.md) and review [hair care](hair/hair-care.zh-CN.md) before changing your routine.
 - Start with [layers and shoes](fashion/outfit-basics.zh-CN.md), try [four outfits](fashion/style-cases.zh-CN.md) and [accessories](fashion/accessories.zh-CN.md), then [plan your wardrobe](fashion/wardrobe-planning.zh-CN.md).
