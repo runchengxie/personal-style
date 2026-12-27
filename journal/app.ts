@@ -1,6 +1,7 @@
-import { blank, kinds, parseJournal, summary, type Entry, type Kind } from './model';
+import { followUp, blank, kinds, parseJournal, summary, type Entry, type Kind } from './model';
 import { copy } from './labels';
-const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+const $ = <T extends HTMLElement = HTMLInputElement>(id: string) =>
+  document.getElementById(id) as T;
 const fileName = 'style-journal-v1.json';
 let lang: 0 | 1 = 0;
 try {
@@ -10,6 +11,7 @@ type TextKey = keyof typeof copy;
 const t = (key: TextKey) => copy[key][lang];
 const date = () =>
   new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+let originId = '';
 let rows: Entry[] = [],
   active = '',
   photos: string[] = [],
@@ -20,6 +22,9 @@ let folder: FileSystemDirectoryHandle | undefined;
 let snapshot: string | undefined;
 const form = $<HTMLFormElement>('entry');
 const textFields = [
+  'composition',
+  'dpi',
+  'structure',
   'date',
   'title',
   'size',
@@ -31,7 +36,7 @@ const textFields = [
   'detail',
 ] as const;
 const kind = () => $('kind').value as Kind;
-const options = () => kinds.map((v) => new Option(t(v), v));
+const options = () => kinds.filter((v) => v !== 'review').map((v) => new Option(t(v), v));
 function line(parent: HTMLElement, tag: string, value: string) {
   const n = document.createElement(tag);
   n.textContent = value;
@@ -69,14 +74,25 @@ function fields() {
     el.hidden = !el.dataset.k!.split(' ').includes(kind());
     el.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = !!el.hidden));
   }
-  const prompts = { garment: 'fit', cut: 'time', outfit: 'wear', idea: 'why', purchase: 'buy' } as const;
+  const prompts = {
+    swatch: 'weave',
+    review: 'progress',
+    garment: 'fit',
+    cut: 'time',
+    outfit: 'wear',
+    idea: 'why',
+    purchase: 'buy',
+  } as const;
   $('detail').placeholder = t(prompts[kind()]);
   $('currency').required = !!$('price').value;
 }
 function edit(e: Entry = blank) {
   active = e.id;
+  originId = e.origin;
+  $('kind').replaceChildren(...options());
+  if (e.kind === 'review') $('kind').append(new Option(t('review'), 'review'));
   form.reset();
-  $('kind').disabled = !!active;
+  $('kind').disabled = !!active || !!originId;
   $('kind').value = e.kind;
   for (const k of textFields) $(k).value = e[k];
   $('date').value = e.date || date();
@@ -123,14 +139,19 @@ function render() {
   for (const e of rows.toSorted((a, b) => b.date.localeCompare(a.date))) {
     if (
       ($('filter').value && $('filter').value !== e.kind) ||
-      !(e.title + ' ' + e.tags).toLowerCase().includes(q)
+      ![e.title, e.tags, e.composition, e.structure, e.dpi, e.detail]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
     )
       continue;
     const el = line(box, 'article', '');
     line(
       el,
       'small',
-      [e.date, t(e.kind), e.id.slice(0, 6), e.rating && '★ ' + e.rating].filter(Boolean).join(' · '),
+      [e.date, t(e.kind), e.id.slice(0, 6), e.rating && '★ ' + e.rating]
+        .filter(Boolean)
+        .join(' · '),
     );
     line(el, 'h3', e.title);
     line(
@@ -138,6 +159,10 @@ function render() {
       'div',
       [
         e.size,
+        e.composition,
+        e.structure,
+        e.dpi && e.dpi + ' DPI',
+        e.origin && t('cut') + ' ' + rows.find((r) => r.id === e.origin)?.date,
         e.price && e.currency + ' ' + e.price,
         e.occasion,
         e.tags,
@@ -152,13 +177,25 @@ function render() {
     e.photos.forEach((photo) => picture(gallery, photo));
     const buttons = line(el, 'div', '');
     buttons.className = 'row';
+    if (e.kind === 'cut') {
+      for (const days of [14, 30]) {
+        const next = followUp(e, days);
+        const existing = rows.find((r) => r.origin === e.id && r.date === next.date);
+        control(buttons, days === 14 ? 'week2' : 'month', () => {
+          if (modified && !confirm(t('replace'))) return;
+          edit(existing ?? next);
+          modified = !existing;
+          form.scrollIntoView();
+        });
+      }
+    }
     control(buttons, 'edit', () => {
       if (modified && !confirm(t('replace'))) return;
       edit(e);
       form.scrollIntoView();
     });
     control(buttons, 'remove', () => {
-      if (rows.some((r) => r.items.includes(e.id))) return alert(t('linked'));
+      if (rows.some((r) => r.items.includes(e.id) || r.origin === e.id)) return alert(t('linked'));
       if (!modified && confirm(t('question'))) void commit(rows.filter((r) => r.id !== e.id));
       else if (modified) alert(t('discard'));
     });
@@ -174,8 +211,13 @@ function translate() {
   const k = kind() || 'garment',
     filter = $('filter').value;
   $('kind').replaceChildren(...options());
+  if (originId) $('kind').append(new Option(t('review'), 'review'));
   $('kind').value = k;
-  $('filter').replaceChildren(new Option(t('all'), ''), ...options());
+  $('filter').replaceChildren(
+    new Option(t('all'), ''),
+    ...options(),
+    new Option(t('review'), 'review'),
+  );
   $('filter').value = filter;
   $('filter').setAttribute('aria-label', t('kind'));
   $('search').placeholder = t('find');
@@ -185,7 +227,13 @@ function translate() {
   render();
 }
 function serialize(entries: Entry[]) {
-  return JSON.stringify({ version: 1, entries });
+  // Preserve the original v1 record layout for journals without new record types.
+  const records = entries.map(({ origin, composition, structure, dpi, ...base }) => {
+    if (base.kind === 'review') return { ...base, origin };
+    if (base.kind === 'swatch') return { ...base, composition, structure, dpi };
+    return base;
+  });
+  return JSON.stringify({ version: 1, entries: records });
 }
 async function read(dir: FileSystemDirectoryHandle) {
   try {
@@ -240,7 +288,12 @@ function image(file: File) {
 form.onsubmit = async (e) => {
   e.preventDefault();
   if (busy) return;
-  const row: Entry = { ...blank, kind: kind(), id: active || crypto.randomUUID() };
+  const row: Entry = {
+    ...blank,
+    origin: originId,
+    kind: kind(),
+    id: active || crypto.randomUUID(),
+  };
   for (const field of textFields) if (!$(field).disabled) row[field] = $(field).value.trim();
   row.currency = row.currency.toUpperCase();
   row.items = Array.from(

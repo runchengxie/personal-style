@@ -5,6 +5,7 @@ import { locales, messages, type Locale } from '../i18n';
 import { base, root, renderNote } from '../markdown';
 import '../styles/site.css';
 import '../atlas/guide.css';
+import FitLab from '../atlas/FitLab.astro';
 import Guide from '../atlas/Guide.astro';
 import Reader from '../atlas/Reader.astro';
 import { labels, localize, type Key } from '../atlas/data';
@@ -216,6 +217,7 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
         {l('temporary')}
       </p>
       {note?.id === 'docs/atlas' && <Guide locale={locale} home={home} />}
+      {note?.id === 'fashion/lab' && <FitLab locale={locale} />}
       {note && article && next && (
         <div class="reading">
           <aside>
@@ -231,7 +233,7 @@ const serial = (i: number) => String(i + 1).padStart(2, '0');
               {t.source} ↗
             </a>
             {note.id.startsWith('templates/') && (
-              <a class="src" download href={base + note.id.slice('templates/'.length) + '.zh-CN.md'}>
+              <a class="src" download href={base + note.id.slice('templates/'.length) + (translated ? '.md' : '.zh-CN.md')}>
                 {t.download} ↓
               </a>
             )}

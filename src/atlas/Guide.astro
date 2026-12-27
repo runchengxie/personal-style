@@ -19,6 +19,22 @@ const l = (k: Key) => localize(labels[k], locale);
       </button>
     ))}
   </div>
+  <div id="chooser" class="filters" hidden>
+    {(['leftCut','rightCut'] as const).map((key) => (
+      <label>{l(key)}
+        <select data-choice>
+          <option value="">{l('all')}</option>
+          {cards.filter(c=>c.group==='cuts').map(c=><option value={c.id}>{localize(c.title,locale)}</option>)}
+        </select>
+      </label>
+    ))}
+    <label>{l('angle')}
+      <select id="angle">
+        {(['profile','front','side','rear'] as const).map((key)=><option>{l(key)}</option>)}
+      </select>
+    </label>
+    <a href={home+'hair/glossary/'}>{l('names')} →</a>
+  </div>
   <form class="filters">
     {kinds.map((g) =>
       groups[g].map((field) => (

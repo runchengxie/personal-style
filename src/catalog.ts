@@ -5,6 +5,7 @@ export type Section = (typeof sections)[number];
 export const catalog: Record<Section, Record<string, string>> = {
   fashion: {
     'fashion/visual-balance': 'Reading a silhouette',
+    'fashion/lab': 'Outfit comparison lab',
     'fashion/garments': 'A field guide to garment construction',
     'fashion/shoes': 'Five shoe shapes and how to wear them',
     'fashion/occasions': 'Dressing for six occasions',
@@ -18,7 +19,8 @@ export const catalog: Record<Section, Record<string, string>> = {
     'hair/grooming': 'A practical grooming routine',
     'hair/fundamentals': 'Reading the shape of a haircut',
     'hair/hairstyles': 'How to compare hairstyles',
-    'hair/glossary': "Men's haircut glossary: 17 Chinese names",
+    'hair/glossary': "Men's haircut glossary: 30 terms",
+    'hair/trials': 'Hair, cut and styling trials',
     'hair/barber-brief': 'What to ask your barber',
     'hair/daily-styling': 'Recreating a haircut at home',
     'hair/styling-tools': 'Choosing a styling iron',
@@ -38,6 +40,7 @@ export const catalog: Record<Section, Record<string, string>> = {
     'docs/start-here': 'Where to start',
     'experiments/README': 'Practice templates',
     'templates/outfit': 'Compare two outfits',
+    'templates/swatch': 'Fabric sample record',
     'templates/wardrobe': 'Wardrobe inventory',
     'templates/purchase': 'Review a purchase',
     'templates/haircut': 'Haircut journal',
@@ -59,6 +62,9 @@ export const catalog: Record<Section, Record<string, string>> = {
 };
 
 export const bilingual = [
+  'hair/trials',
+  'templates/swatch',
+  'fashion/lab',
   'hair/glossary',
   'docs/atlas',
   'docs/journal',

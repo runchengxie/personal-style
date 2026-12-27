@@ -9,3 +9,5 @@ Choose a category and compare two cards. To find an outfit for work in autumn, s
 Saved cards stay on this browser. To review them, select a category and turn on Saved only. For personal photos and recorded results, use the [local journal](journal.md).
 
 Look up [Chinese haircut names and English search phrases](../hair/glossary.md) before comparing the side sweep and slick back.
+
+Choose Cut A and Cut B to compare the same angle. See [hair trials](../hair/trials.md) and the [outfit lab](../fashion/lab.md).

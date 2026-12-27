@@ -1,4 +1,4 @@
-export const kinds = ['garment', 'outfit', 'cut', 'purchase', 'idea'] as const;
+export const kinds = ['garment', 'outfit', 'cut', 'purchase', 'idea', 'swatch', 'review'] as const;
 export type Kind = (typeof kinds)[number];
 export type Entry = {
   id: string;
@@ -14,6 +14,10 @@ export type Entry = {
   occasion: string;
   items: string[];
   photos: string[];
+  origin: string;
+  composition: string;
+  dpi: string;
+  structure: string;
 };
 export const blank: Entry = {
   id: '',
@@ -29,6 +33,10 @@ export const blank: Entry = {
   occasion: '',
   items: [],
   photos: [],
+  origin: '',
+  composition: '',
+  dpi: '',
+  structure: '',
 };
 export function parseJournal(text: string): Entry[] {
   const doc = JSON.parse(text);
@@ -38,7 +46,11 @@ export function parseJournal(text: string): Entry[] {
   if (doc?.version !== 1 || !Array.isArray(doc.entries)) fail();
   const ids = new Set<string>();
   for (const e of doc.entries) {
-    if (!e || Object.keys(e).length !== Object.keys(blank).length) fail();
+    if (!e || typeof e !== 'object') fail();
+    // Earlier v1 journals predate the swatch and review fields.
+    for (const key of ['origin', 'composition', 'dpi', 'structure'])
+      if (!Object.hasOwn(e, key)) e[key] = '';
+    if (Object.keys(e).length !== Object.keys(blank).length) fail();
     for (const k of Object.keys(blank)) {
       if (k === 'items' || k === 'photos') {
         if (!Array.isArray(e[k]) || e[k].some((s: unknown) => typeof s !== 'string')) fail();
@@ -76,6 +88,13 @@ export function parseJournal(text: string): Entry[] {
   for (const e of doc.entries) {
     if (e.items.some((id: string) => !garments.has(id))) fail();
   }
+  for (const row of doc.entries) {
+    if (row.kind === 'review') {
+      const cut = doc.entries.find((c: Entry) => c.kind === 'cut' && c.id === row.origin);
+      if (!cut || row.date < cut.date) fail();
+    } else if (row.origin) fail();
+    if (row.dpi && !/^[1-9][0-9]{0,4}$/.test(row.dpi)) fail();
+  }
   return doc.entries;
 }
 export function summary(rows: Entry[]) {
@@ -107,4 +126,17 @@ export function summary(rows: Entry[]) {
     average: ratings.reduce((a, b) => a + b) / ratings.length,
   })).sort((a, b) => b.count - a.count);
   return { usage, preferences, unused: usage.filter((r) => !r.count).length, looks: looks.length };
+}
+
+export function followUp(cut: Entry, days: number): Entry {
+  const d = new Date(cut.date + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + days);
+  return {
+    ...blank,
+    kind: 'review',
+    origin: cut.id,
+    title: cut.title,
+    tags: cut.tags,
+    date: d.toISOString().slice(0, 10),
+  };
 }

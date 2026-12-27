@@ -1,0 +1,88 @@
+---
+import { localize, type Pair } from './data';
+import type { Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = (pair: Pair) => localize(pair, locale);
+const controls: [string, Pair, Pair[]][] = [
+ ['hem',['Hem','裤长'],[['Cropped','九分'],['Full','全长'],['Stacked','堆叠']]],
+ ['rise',['Waist','腰线'],[['Low','低腰'],['Mid','中腰'],['High','高腰']]],
+ ['shoulder',['Shoulders','肩线'],[['Set-in','合肩'],['Dropped','落肩'],['Padded','垫肩']]],
+ ['width',['Fit','版型'],[['Slim','修身'],['Regular','直筒'],['Relaxed','宽松'],['Oversized','廓形']]],
+ ['tone',['Palette','配色'],[['Cream / navy','米白与藏蓝'],['Blue / stone','蓝与浅灰'],['Rust / olive','砖红与橄榄绿'],['Tonal','同色深浅']]],
+ ['cloth',['Fabric cue','面料示意'],[['Crisp','挺括'],['Draped','垂坠'],['Lustre','光泽']]],
+];
+---
+<section class="fitlab atlas" data-pagefind-body="">
+  <div class="models">
+    {([['A · Reference','A · 固定参照'],['B · Your version','B · 调整后']] as Pair[]).map((caption,i)=>(
+      <figure>
+        <figcaption>{t(caption)}</figcaption>
+        <svg viewBox="0 0 230 370" role="img" aria-label={t(caption)} stroke="#303536" stroke-width="1.2" stroke-linejoin="round">
+          <defs>
+            <linearGradient id={'satin'+i}>
+              <stop stop-color="#121920" stop-opacity=".22"/>
+              <stop offset=".36" stop-color="white" stop-opacity=".56"/>
+              <stop offset=".7" stop-color="white" stop-opacity="0"/>
+              <stop offset="1" stop-color="#121920" stop-opacity=".25"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 77H218M12 158H218M12 330H218" stroke="#94978d" stroke-dasharray="3 4"/>
+          <ellipse cx="115" cy="352" rx="80" ry="5" fill="#454237" opacity=".13"/>
+          <path fill="#c89067" d="M103 49L102 68L88 76L115 95L144 76L128 67L127 51Z"/><path fill="#c89067" d="M95 31Q94 8 116 11Q139 11 135 42L132 53L120 62H110L98 52Z"/>
+          <path fill="#313531" d="M95 42Q79 5 115 7Q143 5 136 43L128 25Q112 32 101 26Z"/>
+          <path fill="none" d="M102 39h6M122 39h6M115 40l-2 7h4M111 53h8"/>
+          <path fill="#c89067" d="M57 98L44 174L45 207L52 219L59 204L59 177L80 106ZM173 98L186 174L185 207L178 219L171 204L171 177L150 106Z"/>
+          <path fill="#ede4d5" d="M81 317V331L60 343L59 350H104V317ZM149 317V331L170 343L171 350H126V317Z"/>
+          <path class="shirt"/><path class="gloss" fill={'url(#satin'+i+')'} stroke="none"/>
+          <path class="seams" fill="none" opacity=".6"/>
+          <path class="trousers"/><path class="folds" fill="none" stroke="white" opacity=".55"/>
+        </svg>
+      </figure>
+    ))}
+  </div>
+  <form class="filters">
+    {controls.map(([field,label,values])=><label>{t(label)}
+      <select name={field}>{values.map((v,i)=><option selected={i===Number(['hem','rise','width'].includes(field))}>{t(v)}</option>)}</select>
+    </label>)}
+    <button type="reset">{t(['Reset B','还原 B'])}</button>
+  </form>
+</section>
+<style>
+  .fitlab{max-width:780px;margin:1rem auto 2rem}
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  figure{background:#eeeae0;color:#34453c;padding:10px 0;text-align:center}
+  .models figcaption{color:#34453c;font-size:15px;text-align:center}
+  svg{width:100%;height:min(44vh,460px)}
+  .filters label{flex:1}
+  select{width:100%}
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.fitlab form')!;
+  const figures = document.querySelectorAll<SVGSVGElement>('.fitlab svg');
+  function draw(svg: SVGSVGElement) {
+    const pick = (key:string) => (form.elements.namedItem(key) as HTMLSelectElement).selectedIndex;
+    const h = [304,330,339][pick('hem')], y = [175,158,143][pick('rise')];
+    const shoulder = pick('shoulder'), cloth = pick('cloth');
+    const w = [0,5,10,15][pick('width')];
+    const [shirt,pants] = [['#fff8df','#293c53'],['#698caa','#c3bdb1'],['#ad5439','#50583b'],['#708779','#34493c']][pick('tone')];
+    const set = (cls:string,d:string,color?:string) => {
+      const path = svg.querySelector('.'+cls)!;
+      path.setAttribute('d',d);
+      if(color) path.setAttribute('fill',color);
+    };
+    const a = [76,62,66][shoulder], b = [77,92,70][shoulder];
+    const top = `M102 67Q115 86 128 67L${230-a} ${b}L${180+w} 123L${157+w} 133L${150+w} 108Q${148+w-(cloth===1?14:0)} 138 ${148+w} ${y+5}H${82-w}Q${82-w+(cloth===1?14:0)} 138 ${80-w} 108L${73-w} 133L${50-w} 123L${a} ${b}Z`;
+    set('shirt',top,shirt);
+    set('gloss',cloth===2?top:'');
+    set('seams',`M${a} ${b}L${80-w} 108M${230-a} ${b}L${150+w} 108M99 69Q115 93 131 69`+(cloth===1?`M95 100Q115 ${y} 146 ${y-10}M121 111Q130 135 148 ${y-15}`:''));
+    set('trousers',`M${82-w} ${y}H${148+w}L${151+w} 212L${153+w} ${h}H${125-w/2}L115 210L${105+w/2} ${h}H${77-w}L${79-w} 212Z`,pants);
+    set('folds',`M${82-w} ${y+8}H${148+w}M115 ${y+8}v30M90 202L88 ${h-15}M140 202L142 ${h-15}`+(h===339?'M76 310l27 10l-28 6l28 5M154 310l-27 10l28 6l-28 5':''));
+  }
+  if (form) {
+    draw(figures[0]);
+    draw(figures[1]);
+    form.onchange=()=>draw(figures[1]);
+    form.onreset=()=>setTimeout(()=>draw(figures[1]),0);
+  }
+</script>

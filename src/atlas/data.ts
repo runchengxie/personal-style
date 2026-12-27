@@ -1,3 +1,4 @@
+import { variants } from './cuts.ts';
 import type { Locale } from '../i18n';
 export const labels = {
   looks: ['Outfits', '穿搭'],
@@ -43,11 +44,21 @@ export const labels = {
   selected: ['Selected', '已选'],
   clear: ['Clear pair', '清空对比'],
   empty: ['No matches. Try removing a filter.', '暂无匹配项，可以减少筛选条件。'],
-  hint: ['Select two cards in a category to see them side by side.', '在同一类别选两项，即可并排对比。'],
+  hint: [
+    'Select two cards in a category to see them side by side.',
+    '在同一类别选两项，即可并排对比。',
+  ],
   save: ['Save', '收藏'],
   saved: ['Saved', '已收藏'],
   read: ['Related note', '延伸阅读'],
   atlas: ['Visual guide', '图鉴'],
+  leftCut: ['Cut A', '发型 A'],
+  rightCut: ['Cut B', '发型 B'],
+  angle: ['View', '角度'],
+  front: ['Front', '正面'],
+  side: ['Side', '侧面'],
+  rear: ['Back', '背面'],
+  names: ['Haircut glossary', '发型词典'],
   profile: ['Front · Side · Back', '正面 · 侧面 · 背面'],
   try: ['Try this', '试一试'],
   items: ['Pieces', '单品'],
@@ -58,7 +69,10 @@ export const labels = {
   done: ['Read', '已读'],
   mark: ['Mark as read', '标为已读'],
   local: ['Saved on this browser only.', '只保存在此浏览器中。'],
-  none: ['Save an article or mark it as read to see it here.', '收藏文章或标为已读后，会在这里显示。'],
+  none: [
+    'Save an article or mark it as read to see it here.',
+    '收藏文章或标为已读后，会在这里显示。',
+  ],
   offline: ['Offline copy ready', '离线副本已就绪'],
   unavailable: ['Offline copy unavailable', '离线副本暂不可用'],
   temporary: [
@@ -145,6 +159,24 @@ function product(
     note: 'references/products/#m-00' + source,
   };
 }
+function variantCards() {
+  return Object.entries(variants).map(([id, v]) => {
+    const simple = ['short', 'crop'].includes(v.shape);
+    const high = v.crown < 8 || v.shape === 'curl' || v.shape === 'flat';
+    return cut(
+      id,
+      v.name,
+      v.shape === 'curl' || v.shape === 'long'
+        ? ['wave', 'straight']
+        : ['straight', 'thick', 'soft'],
+      simple ? 'five' : high ? 'fifteen' : 'ten',
+      simple ? 'easy' : high ? 'precise' : 'regular',
+      v.brief,
+      v.trial,
+    );
+  });
+}
+
 export const cards: Card[] = [
   outfit(
     'city',
@@ -241,7 +273,7 @@ export const cards: Card[] = [
   ),
   cut(
     'part',
-    ['Loose side part', '四六分纹理'],
+    ['Loose side part', '四六微分'],
     ['straight', 'wave'],
     'ten',
     'regular',
@@ -290,10 +322,14 @@ export const cards: Card[] = [
     ['straight', 'wave'],
     'ten',
     'regular',
-    ['Sweep the fuller side back from an offset part. Keep some weight above the ears.',
-     '从三七分缝把较厚的一边拨向侧后方，耳上留一点厚度。'],
-    ['Blow dry without clay. Check whether the front falls over the brow.',
-     '先不用发泥，吹干后看看前面的头发会不会垂到眉毛上。'],
+    [
+      'Sweep the fuller side back from an offset part. Keep some weight above the ears.',
+      '从三七分缝把较厚的一边拨向侧后方，耳上留一点厚度。',
+    ],
+    [
+      'Blow dry without clay. Check whether the front falls over the brow.',
+      '先不用发泥，吹干后看看前面的头发会不会垂到眉毛上。',
+    ],
   ),
   cut(
     'slick',
@@ -301,10 +337,14 @@ export const cards: Card[] = [
     ['straight', 'thick'],
     'ten',
     'regular',
-    ['Comb straight back without a part. Keep the front low and the nape neat.',
-     '顶部不分缝，向正后方梳。前额少垫高，后颈收整齐。'],
-    ['Try a dry comb first. Decide how much shine you want after checking the profile.',
-     '先干梳，看过侧面轮廓再决定要多少光泽。'],
+    [
+      'Comb straight back without a part. Keep the front low and the nape neat.',
+      '顶部不分缝，向正后方梳。前额少垫高，后颈收整齐。',
+    ],
+    [
+      'Try a dry comb first. Decide how much shine you want after checking the profile.',
+      '先干梳，看过侧面轮廓再决定要多少光泽。',
+    ],
   ),
   cut(
     'wave',
@@ -321,6 +361,7 @@ export const cards: Card[] = [
       '顺原有卷向整理，等完全干后再看卷发落点。',
     ],
   ),
+  ...variantCards(),
   product(
     'clay',
     ['Matte clay', '发泥'],
